@@ -253,6 +253,10 @@ export default [
     "auth/callback/:provider",
     "modules/authentication/containers/authCallback.route.tsx",
   ),
+  route(
+    "auth/dev-login",
+    "modules/authentication/containers/devLogin.route.tsx",
+  ),
   ...prefix("queues", [
     layout("modules/queues/containers/queuesLayout.route.tsx", [
       route(":type", "modules/queues/containers/queue.route.tsx", [

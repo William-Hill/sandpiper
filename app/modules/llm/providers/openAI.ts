@@ -29,6 +29,23 @@ registerLLM("OPEN_AI", {
 
     applySchemaToRequest(requestParams, schema);
 
+    // OpenAI rejects response_format `json_object` unless the word "json"
+    // appears in the messages (no such constraint on `json_schema` or on the
+    // AI Gateway). Inject a minimal instruction so schema-less calls (e.g. file
+    // conversion) don't 400.
+    const responseFormat = requestParams.response_format as
+      | { type?: string }
+      | undefined;
+    if (
+      responseFormat?.type === "json_object" &&
+      !messages.some((m) => /json/i.test(m.content))
+    ) {
+      requestParams.messages = [
+        { role: "system", content: "Respond with valid JSON." },
+        ...messages,
+      ];
+    }
+
     const chatCompletion = await llm.chat.completions.create(requestParams);
     const message = chatCompletion.choices[0].message;
 

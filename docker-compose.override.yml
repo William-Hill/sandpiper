@@ -1,0 +1,6 @@
+# Local-standup override: a native mongod already owns host :27017,
+# so expose the Dockerized replica-set Mongo on :27018 instead.
+services:
+  mongodb:
+    ports:
+      - "27018:27017"
